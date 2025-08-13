@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Game 1-10</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffe6f0;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    color: #ff4d88;
+    margin-top: 20px;
+  }
+  #question {
+    font-size: 2rem;
+    margin: 20px 0;
+    color: #ff66a3;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .num-btn {
+    background-color: #ffb3d9;
+    border: none;
+    border-radius: 20px;
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .num-btn img {
+    width: 40px;
+    height: 40px;
+  }
+  .num-btn:hover {
+    background-color: #ff80bf;
+    transform: scale(1.1);
+  }
+  #result {
+    font-size: 2rem;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>Find the Number!</h1>
+  <div id="question"></div>
+  <div class="buttons" id="buttons"></div>
+  <div id="result"></div>
+  <audio id="success-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d2c9b54c1.mp3?filename=success-1-6297.mp3"></audio>
+
+<script>
+  const numbersInWords = {
+    1: 'one',
+    2: 'two',
+    3: 'three',
+    4: 'four',
+    5: 'five',
+    6: 'six',
+    7: 'seven',
+    8: 'eight',
+    9: 'nine',
+    10: 'ten'
+  };
+
+  let correctNumber;
+
+  function newQuestion() {
+    correctNumber = Math.floor(Math.random() * 10) + 1;
+    document.getElementById('question').textContent = `Click on: ${numbersInWords[correctNumber]}`;
+    document.getElementById('result').textContent = '';
+  }
+
+  function checkAnswer(num) {
+    const resultEl = document.getElementById('result');
+    if (num === correctNumber) {
+      resultEl.innerHTML = '😊 Correct!';
+      resultEl.style.color = '#33cc33';
+      document.getElementById('success-sound').play();
+      setTimeout(newQuestion, 1500);
+    } else {
+      resultEl.innerHTML = '🤔 Try again';
+      resultEl.style.color = '#cc0000';
+    }
+  }
+
+  function createButtons() {
+    const container = document.getElementById('buttons');
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement('button');
+      btn.classList.add('num-btn');
+      btn.innerHTML = `<div>${i}</div><img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="fun icon">`;
+      btn.onclick = () => checkAnswer(i);
+      container.appendChild(btn);
+    }
+  }
+
+  createButtons();
+  newQuestion();
+</script>
+</body>
+</html>
